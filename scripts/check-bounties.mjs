@@ -58,7 +58,8 @@ export function selectCandidates(bounties, now = new Date()) {
 export function neutralize(text) {
   return String(text ?? "")
     .replace(/@/g, "@​")
-    .replace(/#(\d)/g, "#​$1")
+    // Replace any hash followed by one or more digits with a zero‑width space to prevent issue linking.
+    .replace(/#(\d+)/g, "#​$1")
     .replace(/<!--/g, "&lt;!--");
 }
 

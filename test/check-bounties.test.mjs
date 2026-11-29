@@ -73,6 +73,10 @@ test("bounty text cannot mention people, link issues or plant a marker", () => {
   assert.equal(neutralize("a@b #3"), "a@​b #​3");
 });
 
+test("neutralize correctly handles multi‑digit hashes", () => {
+  assert.equal(neutralize("#12 @user"), "#​12 @​user");
+});
+
 test("telegram message escapes HTML from the bounty title", () => {
   const msg = formatTelegram({
     id: "x2",
