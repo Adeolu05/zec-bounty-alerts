@@ -22,6 +22,7 @@ test("only approved, public, open, recent, non-test bounties are picked", () => 
     "cmw9qtgmn0023cv86fbbihlr1", // TO_DO
     "cmw9pp3h8001xcv86rwisojcn", // IN_PROGRESS, may take more applicants
     "multi1", // IN_PROGRESS, applicants approved hours later
+    "cmx3fhw5e0024cv34c0go4wzb", // TO_DO
   ]);
 });
 
