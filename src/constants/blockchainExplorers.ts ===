@@ -1,0 +1,15 @@
+export interface BlockchainExplorer {
+  name: string;
+  url: string;
+  logoLight: string;
+  logoDark: string;
+}
+
+export const blockchainExplorers: BlockchainExplorer[] = [
+  {
+    name: "AtlasZEC",
+    url: "https://www.atlaszec.com/",
+    logoLight: "https://www.atlaszec.com/logo-light.png",
+    logoDark: "https://www.atlaszec.com/logo-dark.png",
+  },
+];
