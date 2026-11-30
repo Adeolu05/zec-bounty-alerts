@@ -55,6 +55,23 @@ test("categories outside your areas are not marked as a match", () => {
   assert.deepEqual(formatIssue(b).labels, ["zechub-bounty"]);
 });
 
+test("bounties with title containing the word test are excluded", () => {
+  const testBounty = {
+    id: "test123",
+    title: "Zcash test bounty",
+    description: "Just a test",
+    bountyAmount: 0.01,
+    timeToComplete: "2026-11-20T00:00:00.000Z",
+    status: "TO_DO",
+    isApproved: true,
+    isPrivate: false,
+    dateCreated: new Date().toISOString(),
+    categoryId: "Design and Videos",
+  };
+  const candidates = selectCandidates([testBounty], new Date());
+  assert.deepEqual(candidates, [], "bounty with test in title should be filtered out");
+});
+
 test("bounty text cannot mention people, link issues or plant a marker", () => {
   const b = {
     id: "x1",
