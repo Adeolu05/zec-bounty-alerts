@@ -20,6 +20,7 @@ test("only approved, public, open, recent, non-test bounties are picked", () => 
   assert.deepEqual(ids, [
     "cmw9r69350029cv86e2tlsn0c", // TO_DO
     "cmw9qtgmn0023cv86fbbihlr1", // TO_DO
+    "cmx3cm97y000bcv3418wzstuz", // TO_DO
     "cmw9pp3h8001xcv86rwisojcn", // IN_PROGRESS, may take more applicants
     "multi1", // IN_PROGRESS, applicants approved hours later
   ]);
