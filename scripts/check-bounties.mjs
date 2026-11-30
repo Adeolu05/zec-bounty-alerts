@@ -28,11 +28,21 @@ const MADE_FOR_SOMEONE_MS = 15 * 60 * 1000;
 // Open bounties that take several applicants have no `assignee`, and their
 // first assignment comes hours or days later, so they still get an alert.
 export function alreadyTaken(b) {
+  // If the bounty already has a direct assignee, it's taken.
   if (b.assignee) return true;
+  // Determine the creation timestamp once.
   const created = new Date(b.dateCreated).getTime();
+  // Look through any historical assignee records. A bounty is considered
+  // "taken" only if an assignment happened *after* creation and within the
+  // short window (MADE_FOR_SOMEONE_MS). Assignments that occurred before the
+  // bounty was created (which can happen in the source data) should be ignored.
   return (Array.isArray(b.assignees) ? b.assignees : []).some((a) => {
     const at = new Date(a?.assignedAt).getTime();
-    return Number.isFinite(at) && at - created <= MADE_FOR_SOMEONE_MS;
+    return (
+      Number.isFinite(at) && // valid date
+      at >= created && // assignment after creation
+      at - created <= MADE_FOR_SOMEONE_MS // within the short window
+    );
   });
 }
 
