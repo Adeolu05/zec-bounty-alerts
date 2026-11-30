@@ -34,6 +34,12 @@ test("bounties already taken are skipped, open multi-applicant ones are kept", (
   assert.equal(alreadyTaken({ dateCreated: "2026-11-11T10:00:00Z", assignees: [{ assignedAt: "bad" }] }), false);
 });
 
+test("bounty corresponding to the issue description/bounty reward fix is correctly recognized as already taken", () => {
+  const byId = Object.fromEntries(bounties.map((b) => [b.id, b]));
+  // reward1 corresponds to fix(kpis): leave unassigned work out of the avg earnings chart (0.0235 ZEC)
+  assert.equal(alreadyTaken(byId.reward1), true);
+});
+
 test("issue has the apply link, details, label and a hidden id marker", () => {
   const b = bounties.find((x) => x.id === "cmw9r69350029cv86e2tlsn0c");
   const issue = formatIssue(b);
