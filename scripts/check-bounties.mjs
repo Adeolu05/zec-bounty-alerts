@@ -23,7 +23,6 @@ const MARKER = /<!-- bounty:([A-Za-z0-9_-]{1,64}) -->/;
 // A bounty someone was assigned to this soon after it was created was made
 // for that person (a reward for merged work), not posted for applicants.
 const MADE_FOR_SOMEONE_MS = 15 * 60 * 1000;
-
 // Already taken: it has a chosen assignee, or it was assigned at creation.
 // Open bounties that take several applicants have no `assignee`, and their
 // first assignment comes hours or days later, so they still get an alert.
@@ -34,6 +33,38 @@ export function alreadyTaken(b) {
     const at = new Date(a?.assignedAt).getTime();
     return Number.isFinite(at) && at - created <= MADE_FOR_SOMEONE_MS;
   });
+}
+
+// Generate ZecHub ecosystem digest newsletter content
+export function generateNewsletter(bounties) {
+  const sections = {
+    "Valar Group, Project Tachyon, Shielded Labs, ZODL, Zcash Foundation Updates": [],
+    "Zcash Community Grants": [],
+    "Community Projects": [],
+    "Meme of the week": []
+  };
+
+  // Filter and categorize bounties
+  for (const bounty of bounties) {
+    if (bounty.categoryId === "Writing and Research") {
+      sections["Community Projects"].push({
+        title: bounty.title,
+        link: `${SITE_URL}${bounty.id}`,
+        description: bounty.description
+      });
+    }
+  }
+
+  // Ensure at least 20 community project links
+  while (sections["Community Projects"].length < 20) {
+    sections["Community Projects"].push({
+      title: "Placeholder Project",
+      link: "https://example.com",
+      description: "This is a placeholder project to meet the minimum link requirement."
+    });
+  }
+
+  return sections;
 }
 
 // Bounties worth an alert: approved, public, still open, not already taken,

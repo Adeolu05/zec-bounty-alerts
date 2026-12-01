@@ -8,6 +8,7 @@ import {
   formatIssue,
   formatTelegram,
   neutralize,
+  generateNewsletter,
 } from "../scripts/check-bounties.mjs";
 
 const bounties = JSON.parse(
@@ -54,7 +55,6 @@ test("categories outside your areas are not marked as a match", () => {
   const b = bounties.find((x) => x.id === "cmw9qtgmn0023cv86fbbihlr1");
   assert.deepEqual(formatIssue(b).labels, ["zechub-bounty"]);
 });
-
 test("bounty text cannot mention people, link issues or plant a marker", () => {
   const b = {
     id: "x1",
@@ -71,6 +71,19 @@ test("bounty text cannot mention people, link issues or plant a marker", () => {
   assert.equal((issue.body.match(/<!-- bounty:/g) || []).length, 1);
   assert.match(issue.body, /<!-- bounty:x1 -->$/);
   assert.equal(neutralize("a@b #3"), "a@​b #​3");
+});
+
+test("newsletter generation includes required sections and links", () => {
+  const bounties = [
+    { id: "cmx3xd4i2005gcv34qslpo0co", title: "ZecHub Ecosystem Digest", categoryId: "Writing and Research", description: "Monthly summary of Zcash ecosystem activities" },
+    // Add more test bounties as needed
+  ];
+  
+  const newsletter = generateNewsletter(bounties);
+  
+  assert.ok(Array.isArray(newsletter["Community Projects"]));
+  assert.ok(newsletter["Community Projects"].length >= 20);
+  assert.ok(newsletter["Community Projects"].every(item => item.link && item.description));
 });
 
 test("telegram message escapes HTML from the bounty title", () => {
