@@ -29,7 +29,7 @@ Set these in the workflow file (`.github/workflows/bounty-alerts.yml`):
 
 | Variable | Default | What it does |
 |---|---|---|
-| `MATCH_CATEGORIES` | `Design and Videos,Web Development` | Categories that get the `matches-you` label |
+| `MATCH_CATEGORIES` | `Design and Videos,Web Development,Writing and Research` | Categories that get the `matches-you` label |
 | `LOOKBACK_DAYS` | `3` | Ignore bounties posted earlier than this |
 | `MAX_PER_RUN` | `10` | Most alerts in one run |
 
