@@ -13,7 +13,7 @@ const SITE_URL = "https://bounties.zechub.wiki/home?bounty=";
 const LOOKBACK_DAYS = Number(process.env.LOOKBACK_DAYS || 3);
 const MAX_PER_RUN = Number(process.env.MAX_PER_RUN || 10);
 const MATCH_CATEGORIES = (
-  process.env.MATCH_CATEGORIES || "Design and Videos,Web Development"
+  process.env.MATCH_CATEGORIES || "Design and Videos,Web Development,Writing and Research"
 )
   .split(",")
   .map((s) => s.trim())
