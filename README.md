@@ -33,6 +33,14 @@ Set these in the workflow file (`.github/workflows/bounty-alerts.yml`):
 | `LOOKBACK_DAYS` | `3` | Ignore bounties posted earlier than this |
 | `MAX_PER_RUN` | `10` | Most alerts in one run |
 
+## Expensify job alerts
+
+A second workflow watches [Expensify/App](https://github.com/Expensify/App) for paid jobs. Expensify adds the `Help Wanted` label when a job opens to outside contributors (usually $250), and proposals are first come, first served, so this one runs every 5 minutes.
+
+For each job whose `Help Wanted` label was added in the last 6 hours, it opens an issue here (label `expensify-job`) and sends a Telegram message with the pay, when the label was added, how many proposals are already posted (and whether MelvinBot posted one) and the link. A label added again later counts as a new chance. It uses the same Telegram secrets as the bounty alerts.
+
+Run it once by hand: Actions > Expensify job alerts > Run workflow. Settings (`LOOKBACK_HOURS`, default `6`; `MAX_PER_RUN`, default `10`) go in `.github/workflows/expensify-alerts.yml`.
+
 ## Notes
 
 - GitHub can start scheduled runs a few minutes late, and turns off schedules on a public repo after 60 days without any commits. Re-enable it from the Actions tab if that happens.
